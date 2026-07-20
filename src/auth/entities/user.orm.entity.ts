@@ -1,5 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
-import { ValidRoles } from '../enums/valid-role.enum';
+import { TeamMemberOrmEntity } from 'src/team-members/entities/team-member.orm.entity';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity({ name: 'Users' })
 export class UserOrmEntity {
@@ -40,4 +40,7 @@ export class UserOrmEntity {
     default: ['viewer'],
   })
   role!: string[];
+
+  @OneToMany(() => TeamMemberOrmEntity, (teamMember) => teamMember.user)
+  teamMembers!: TeamMemberOrmEntity[];
 }
