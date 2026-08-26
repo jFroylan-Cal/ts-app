@@ -2,8 +2,8 @@ import { Injectable, Logger } from '@nestjs/common';
 import { CreateTeamMemberDto } from './dto/create-team-member.dto';
 import { UpdateTeamMemberDto } from './dto/update-team-member.dto';
 import { TeamMembersRepositoryImpl } from './repository/team-members.repository.impl';
-import { formatDates } from 'src/common/functions/formatDates';
-import { UserRepositoryImpl } from 'src/auth/repository/user.repository.impl';
+import { formatDates } from '../common/functions/formatDates';
+import { UserRepositoryImpl } from '../auth/repository/user.repository.impl';
 
 @Injectable()
 export class TeamMembersService {

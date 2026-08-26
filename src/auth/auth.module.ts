@@ -1,14 +1,14 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { PassportModule } from '@nestjs/passport';
-import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { AuthService } from './auth.service';
+import { JwtModule } from '@nestjs/jwt';
+import { PassportModule } from '@nestjs/passport';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
 import { UserOrmEntity } from './entities/user.orm.entity';
+import { UserRoleGuard } from './guards/user-role.guard';
 import { UserRepositoryImpl } from './repository/user.repository.impl';
 import { JwtStrategy } from './strategies/jwt.strategy';
-import { UserRoleGuard } from './guards/user-role.guard';
 import { UserController } from './user.controller';
 import { UserService } from './user.service';
 
@@ -35,12 +35,6 @@ import { UserService } from './user.service';
     UserRoleGuard,
     UserService,
   ],
-  exports: [
-    UserRepositoryImpl,
-    TypeOrmModule,
-    PassportModule,
-    JwtModule,
-    JwtStrategy,
-  ],
+  exports: [UserRepositoryImpl, PassportModule, JwtModule, JwtStrategy],
 })
 export class AuthModule {}

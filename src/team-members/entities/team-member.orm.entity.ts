@@ -1,4 +1,5 @@
 import { UserOrmEntity } from 'src/auth/entities/user.orm.entity';
+import { TeamOrmEntity } from 'src/team/entities/team.orm.entity';
 import {
   Column,
   Entity,
@@ -34,4 +35,11 @@ export class TeamMemberOrmEntity {
     referencedColumnName: 'id',
   })
   user!: UserOrmEntity;
+
+  @ManyToOne(() => TeamOrmEntity, { onDelete: 'CASCADE' })
+  @JoinColumn({
+    name: 'Team_uuidId',
+    referencedColumnName: 'id',
+  })
+  team!: TeamOrmEntity;
 }

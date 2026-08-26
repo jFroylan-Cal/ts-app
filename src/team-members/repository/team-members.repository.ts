@@ -4,11 +4,11 @@ export interface TeamMembersRepository {
   findTeamMemberByUserId(userId: string): Promise<TeamMemberOrmEntity | null>;
   findTeamMemberByTeamId(teamId: string): Promise<TeamMemberOrmEntity | null>;
   create(
-    teamMembersData: Partial<TeamMemberOrmEntity>,
-  ): Promise<TeamMemberOrmEntity>;
+    teamMembers: Partial<TeamMemberOrmEntity>,
+  ): Promise<TeamMemberOrmEntity | null>;
   update(
     id: string,
-    teamMembersData: Partial<TeamMemberOrmEntity>,
-  ): Promise<TeamMemberOrmEntity>;
+    teamMembers: Partial<TeamMemberOrmEntity>,
+  ): Promise<TeamMemberOrmEntity | null>;
   delete(id: string): Promise<void>;
 }
