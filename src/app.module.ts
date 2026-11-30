@@ -4,7 +4,6 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
 import { CommonModule } from './common/common.module';
 import { TeamMembersModule } from './team-members/team-members.module';
-import { TeamModule } from './team/team.module';
 
 @Module({
   imports: [
@@ -25,7 +24,6 @@ import { TeamModule } from './team/team.module';
     AuthModule,
     CommonModule,
     TeamMembersModule,
-    TeamModule,
   ],
   controllers: [],
   providers: [],

@@ -1,4 +1,4 @@
-import { TeamMemberOrmEntity } from '../../team-members/entities/team-member.orm.entity';
+import { TeamMemberOrmEntity } from 'src/team-members/entities/team-member.orm.entity';
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity({ name: 'Users' })

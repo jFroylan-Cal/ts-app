@@ -1,7 +1,7 @@
 import { InjectRepository } from '@nestjs/typeorm';
-import { DataSource, Repository } from 'typeorm';
 import { TeamMemberOrmEntity } from '../entities/team-member.orm.entity';
 import { TeamMembersRepository } from './team-members.repository';
+import { DataSource, Repository } from 'typeorm';
 
 export class TeamMembersRepositoryImpl implements TeamMembersRepository {
   constructor(
@@ -9,7 +9,6 @@ export class TeamMembersRepositoryImpl implements TeamMembersRepository {
     private readonly ormRepository: Repository<TeamMemberOrmEntity>,
     private readonly dataSource: DataSource,
   ) {}
-
   async create(
     teamMembersData: Partial<TeamMemberOrmEntity>,
   ): Promise<TeamMemberOrmEntity> {
@@ -31,60 +30,26 @@ export class TeamMembersRepositoryImpl implements TeamMembersRepository {
       await queryRunner.release();
     }
   }
-
-  async update(
+  update(
     id: string,
-    teamMembers: Partial<TeamMemberOrmEntity>,
-  ): Promise<TeamMemberOrmEntity | null> {
-    const queryRunner = this.dataSource.createQueryRunner();
-    await queryRunner.connect();
-    await queryRunner.startTransaction();
-    try {
-      const teamMemberToUpdate = await queryRunner.manager.findOne(
-        TeamMemberOrmEntity,
-        {
-          where: { id },
-        },
-      );
-      if (!teamMemberToUpdate) {
-        await queryRunner.rollbackTransaction();
-        return null;
-      }
-      const mergedTeamMember = queryRunner.manager.merge(
-        TeamMemberOrmEntity,
-        teamMemberToUpdate,
-        teamMembers,
-      );
-      const saveTeamMember = await queryRunner.manager.save(
-        TeamMemberOrmEntity,
-        mergedTeamMember,
-      );
-      await queryRunner.commitTransaction();
-      return saveTeamMember;
-    } catch (error) {
-      await queryRunner.rollbackTransaction();
-      throw error;
-    } finally {
-      await queryRunner.release();
-    }
+    teamMembersData: Partial<TeamMemberOrmEntity>,
+  ): Promise<TeamMemberOrmEntity> {
+    throw new Error('Method not implemented.');
   }
   async delete(id: string): Promise<void> {
     const queryRunner = this.dataSource.createQueryRunner();
     await queryRunner.connect();
     await queryRunner.startTransaction();
     try {
-      const teamMember = await queryRunner.manager.findOne(
-        TeamMemberOrmEntity,
-        {
-          where: { id },
-        },
-      );
+      const teamMember = await queryRunner.manager.findOne(TeamMemberOrmEntity, {
+        where: { id },
+      });
       if (!teamMember) {
         throw new Error('Team member not found');
       }
       teamMember.isActive = false;
       const saveTeamMember = await queryRunner.manager.save(teamMember);
-      await queryRunner.commitTransaction();
+      await queryRunner.commitTransaction();;
     } catch (error) {
       await queryRunner.rollbackTransaction();
       throw error;
@@ -92,25 +57,18 @@ export class TeamMembersRepositoryImpl implements TeamMembersRepository {
       await queryRunner.release();
     }
   }
-
-  async findTeamMemberByUserId(
-    userId: string,
-  ): Promise<TeamMemberOrmEntity | null> {
+  async findTeamMemberByUserId(userId: string): Promise<TeamMemberOrmEntity | null> {
     const queryRunner = this.dataSource.createQueryRunner();
     await queryRunner.connect();
     try {
-      const teamMember = await queryRunner.manager.findOne(
-        TeamMemberOrmEntity,
-        {
-          where: { user: { id: userId } },
-        },
-      );
+      const teamMember = await queryRunner.manager.findOne(TeamMemberOrmEntity, {
+        where: { user:{id:userId} },
+      });
       return teamMember;
     } finally {
       await queryRunner.release();
     }
   }
-
   findTeamMemberByTeamId(teamId: string): Promise<TeamMemberOrmEntity | null> {
     throw new Error('Method not implemented.');
   }
